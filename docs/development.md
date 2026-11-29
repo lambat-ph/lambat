@@ -12,7 +12,7 @@ uv run python scripts/run_alert.py --city all --pooled   # all 12 cities plus th
 uv run python scripts/run_pipeline.py --scenario 25yr   # Dagupan: exposure, access, siting -> results/PH015518000/ (and flat results/)
 uv run python scripts/run_pipeline.py --city all          # the 12 CCHAIN cities in sequence (hours: Overpass is slow)
 uv run python scripts/run_pipeline.py --city PH112402000 --scope flooded   # one city, walk graph limited to flooded barangays + 2 km
-uv sync --extra cv                        # torch + segmentation-models-pytorch
+uv sync --extra cv                        # torch + segmentation-models-pytorch (not installed by plain `uv sync`; U-Net tests skip without it)
 uv run --extra cv python scripts/train_unet.py --epochs 15 --pretrained
 uv run python scripts/run_validation.py   # ranking vs news reports -> results/validation_*
 uv run python scripts/run_s1_flood.py     # Sentinel-1 Egay flood map (scenes in data/raw/s1/)

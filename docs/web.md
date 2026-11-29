@@ -26,7 +26,7 @@ On Windows PowerShell 5.1, `&&` does not work; use `;` or separate lines. If `py
 | `js/pages/city.js` | Tabs: Overview, Dose points, Barangays (search, sort, CSV), Alert |
 | `js/pages/radar.js` | Satellite flood maps (nav label; route #/radar): short story plus collapsed Technical details. Radar explainer, USA and Spain example chips, "How it learned" and "How it works" GIFs, results, Egay card |
 | `js/pages/method.js` | Problem, 5-step pipeline, definitions, validation forest plot, limits, APA references, run commands |
-| `assets/radar/` | Example chips and the two GIFs; regenerate with `scripts/make_unet_gif.py` and `scripts/make_training_gif.py` (`--render-only` reuses `checkpoints/training_replay.npz`) |
+| `assets/radar/` | Example chips and the two GIFs; regenerate with `scripts/make_unet_gif.py` and `scripts/make_training_gif.py` (`--render-only` reuses `checkpoints/training_replay.npz`, which is not kept locally: re-create it by running `make_training_gif.py` without `--render-only`, which retrains; needs `uv sync --extra cv`) |
 
 ## Data contract (`web/data/`, written by `scripts/build_web.py`)
 

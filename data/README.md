@@ -38,7 +38,15 @@ If a file arrives zipped, unzip it in place so that `data/raw/cchain/<table>.csv
 
 - OpenStreetMap roads and sites: `data/raw/osm_cache/` on the first pipeline run.
 - Elevation tiles (AWS Terrarium): `data/raw/dem_cache/`.
-- Sen1Floods11 chips for the U-Net: `data/raw/sen1floods11/`, fetched by `scripts/train_unet.py`.
+- Sen1Floods11 chips for the U-Net: `data/raw/sen1floods11/`, fetched by `scripts/train_unet.py`. Not kept locally (680 MB); the trained model is on the `unet-v1` GitHub release, so retraining is the only reason to fetch them.
+
+## NOAH flood shapes and Metro Manila inputs (manual)
+
+Only needed to rebuild the map's flood layer (`scripts/export_noah_layer.py`) or the Metro Manila cities outside CCHAIN (`scripts/build_extra_cities.py`). Their outputs are committed (`web/data/<code>/noah_flood_*.geojson`) or already built (`data/raw/extra/*.csv`), so the pipeline and site run without them.
+
+- **UP NOAH flood shapes (ODbL)**, mirrored on Hugging Face: `https://huggingface.co/datasets/bettergovph/project-noah-hazard-maps/resolve/main/Flood/<5yr|25yr|100yr>/<Province>.zip` (for example `Flood/25yr/Pangasinan.zip`, `Flood/25yr/MetroManila.zip`; check the file list on the dataset page for exact names). Unzip each into `data/raw/noah_polygons/<key>_<scenario>/`, where `<key>` is the folder name in `PROVINCE` in `scripts/export_noah_layer.py` (for example `pangasinan_25yr/`, `metromanila_25yr/`). Only the three `metromanila_*` folders are kept locally.
+- **PSA / OCHA barangay boundaries (CC BY-IGO)**: `phl_admin_boundaries.gdb.zip` from HDX `cod-ab-phl` (exact link in `data/raw/extra/codab/source_url.txt`), unzipped to `data/raw/extra/codab/phl_admin_boundaries.gdb/`.
+- **WorldPop 2020 100 m (CC BY 4.0)**: `https://data.worldpop.org/GIS/Population/Global_2000_2020/2020/PHL/phl_ppp_2020.tif` into `data/raw/extra/worldpop/`.
 
 ## Sentinel-1 scenes (manual)
 
