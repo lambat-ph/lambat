@@ -50,4 +50,4 @@ Only needed to rebuild the map's flood layer (`scripts/export_noah_layer.py`) or
 
 ## Sentinel-1 scenes (manual)
 
-Download the two scenes listed in `docs/sentinel1.md` from the Copernicus Data Space into `data/raw/s1/` (zip files are fine; they are read without extracting).
+Download the two scenes listed in `docs/sentinel1.md` from the Copernicus Data Space into `data/raw/s1/` (zip files are fine; they are read without extracting). Not kept locally since 20 Dec 2026 (2.3 GB); download them again before rerunning `scripts/run_s1_flood.py`.
